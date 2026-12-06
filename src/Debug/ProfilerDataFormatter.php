@@ -20,6 +20,7 @@ use PhpDb\Adapter\Profiler\Profiler;
 use function array_key_exists;
 use function array_values;
 use function count;
+use function max;
 use function usort;
 
 /**
@@ -64,9 +65,7 @@ final readonly class ProfilerDataFormatter
             $totalQueries++;
             $totalElapsed += $elapsed;
 
-            if ($elapsed > $slowestElapsed) {
-                $slowestElapsed = $elapsed;
-            }
+            $slowestElapsed = max($slowestElapsed, $elapsed);
 
             if (! array_key_exists($sql, $grouped)) {
                 $grouped[$sql] = [
@@ -81,10 +80,7 @@ final readonly class ProfilerDataFormatter
 
             $grouped[$sql]['count']++;
             $grouped[$sql]['total_elapsed'] += $elapsed;
-
-            if ($elapsed > $grouped[$sql]['slowest']) {
-                $grouped[$sql]['slowest'] = $elapsed;
-            }
+            $grouped[$sql]['slowest']       = max($grouped[$sql]['slowest'], $elapsed);
 
             $grouped[$sql]['executions'][] = [
                 'index'      => $index,
@@ -97,9 +93,7 @@ final readonly class ProfilerDataFormatter
         $groups = array_values($grouped);
 
         foreach ($groups as &$group) {
-            $group['avg_elapsed'] = $group['count'] > 0
-                ? $group['total_elapsed'] / $group['count']
-                : 0.0;
+            $group['avg_elapsed'] = $group['total_elapsed'] / $group['count'];
         }
         unset($group);
 

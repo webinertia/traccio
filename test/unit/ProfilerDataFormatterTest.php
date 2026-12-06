@@ -16,15 +16,30 @@ namespace WebwareTest\Traccio;
 
 use PhpDb\Adapter\ParameterContainer;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Webware\Traccio\Debug\ProfilerDataFormatter;
 
 use function array_column;
+use function array_keys;
 
 #[CoversClass(ProfilerDataFormatter::class)]
 final class ProfilerDataFormatterTest extends TestCase
 {
     private ProfilerDataFormatter $formatter;
+
+    #[Test]
+    public function formatGroupsAreAZeroIndexedList(): void
+    {
+        $profiles = [
+            ['sql' => 'SELECT * FROM a', 'parameters' => null, 'start' => 1000.0, 'end' => 1000.005, 'elapse' => 0.005],
+            ['sql' => 'SELECT * FROM b', 'parameters' => null, 'start' => 1001.0, 'end' => 1001.002, 'elapse' => 0.002],
+        ];
+
+        $result = $this->formatter->format($profiles);
+
+        $this->assertSame([0, 1], array_keys($result['groups']));
+    }
 
     public function testFormatEmptyProfiles(): void
     {
