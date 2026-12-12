@@ -19,6 +19,7 @@ use Override;
 use Tracy\Helpers;
 use Tracy\IBarPanel;
 
+/** @api */
 final readonly class RoutesPanel implements IBarPanel
 {
     private string $id;

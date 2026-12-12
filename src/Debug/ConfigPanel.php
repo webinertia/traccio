@@ -18,6 +18,7 @@ use Override;
 use Tracy\Helpers;
 use Tracy\IBarPanel;
 
+/** @api */
 final readonly class ConfigPanel implements IBarPanel
 {
     private string $id;
