@@ -20,6 +20,7 @@ use PhpDb\Adapter\Profiler\Profiler;
 use Tracy\Helpers;
 use Tracy\IBarPanel;
 
+/** @api */
 final readonly class SqlProfilerPanel implements IBarPanel
 {
     private string $id;

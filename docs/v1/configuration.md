@@ -169,22 +169,26 @@ factory checks for it in the container.
 ### Adapters built another way
 
 Adapters constructed outside `AbstractAdapterInterfaceFactory` need the profiler attached after the
-fact. Use `ProfilingDelegator` on `AdapterInterface`:
+fact. Use `ProfilingDelegator` on the concrete `Adapter` class:
 
 ```php
-use PhpDb\Adapter\AdapterInterface;
+use PhpDb\Adapter\Adapter;
 use Webware\Traccio\PhpDb\ProfilingDelegator;
 
 return [
     'dependencies' => [
         'delegators' => [
-            AdapterInterface::class => [
+            Adapter::class => [
                 ProfilingDelegator::class,
             ],
         ],
     ],
 ];
 ```
+
+Name `PhpDb\Adapter\Adapter`, not `AdapterInterface`. The interface is an alias of that class, and a
+container resolves an alias before it looks up delegators, so a delegator registered under
+`AdapterInterface` never runs and the adapter keeps a `null` profiler.
 
 `ProfilingDelegator` sets a fresh `Profiler` on the adapter it wraps, so it needs
 `PhpDb\Adapter\Profiler\ProfilerInterface` present in the container as well.

@@ -19,6 +19,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Tracy\Helpers;
 use Tracy\IBarPanel;
 
+/** @api */
 final class RequestPanel implements IBarPanel
 {
     private readonly string $id;
